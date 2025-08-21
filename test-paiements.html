@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Paiements - Fonctionnalités</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .info { background-color: #d1ecf1; border-color: #bee5eb; }
+        .warning { background-color: #fff3cd; border-color: #ffeaa7; }
+        code { background-color: #f8f9fa; padding: 2px 4px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test des Fonctionnalités de Paiement</h1>
+    
+    <div class="test-section success">
+        <h2>✅ Bouton "Marquer payé" - CORRIGÉ</h2>
+        <p><strong>Problème résolu :</strong> Le bouton "Marquer payé" ne fonctionnait pas car il n'avait pas de fonction onClick.</p>
+        <p><strong>Solution implémentée :</strong></p>
+        <ul>
+            <li>Ajout de la fonction onClick qui met à jour le statut à "Payé"</li>
+            <li>Ajout automatique de la date de paiement (date du jour)</li>
+            <li>Sauvegarde automatique dans localStorage</li>
+        </ul>
+        <code>
+        onClick={() => {
+          const updatedPaiement = {
+            ...paiement,
+            statut: "Payé",
+            datePaiement: new Date().toISOString().slice(0, 10)
+          };
+          // Mise à jour et sauvegarde...
+        }}
+        </code>
+    </div>
+
+    <div class="test-section info">
+        <h2>📅 Paiements en plusieurs fois - AMÉLIORÉ</h2>
+        <p><strong>Fonctionnalité améliorée :</strong> Calcul automatique du montant restant divisé par le nombre d'échéances.</p>
+        <p><strong>Comment ça marche :</strong></p>
+        <ol>
+            <li>Cochez "Paiement en plusieurs fois" dans le formulaire</li>
+            <li>Le système calcule automatiquement : (Montant total - Acompte) ÷ Nombre d'échéances</li>
+            <li>Choisissez le nombre d'échéances (2-6)</li>
+            <li>Sélectionnez le mode de paiement (PayPal/CB)</li>
+            <li>Les échéances sont générées avec les montants calculés automatiquement</li>
+            <li>Chaque échéance apparaît avec le statut "Échéance programmée"</li>
+        </ol>
+        <p><strong>Exemple :</strong> Un paiement de 2000€ avec 500€ d'acompte en 3 fois :</p>
+        <ul>
+            <li>Calcul : (2000€ - 500€) ÷ 3 = 500€ par échéance</li>
+            <li>Échéance 1/3 : 500€ - Date : +1 mois - Statut : "Échéance programmée"</li>
+            <li>Échéance 2/3 : 500€ - Date : +2 mois - Statut : "Échéance programmée"</li>
+            <li>Échéance 3/3 : 500€ - Date : +3 mois - Statut : "Échéance programmée"</li>
+        </ul>
+        <p><strong>Nouvelles fonctionnalités :</strong></p>
+        <ul>
+            <li>✅ Calcul automatique du montant restant (après déduction de l'acompte)</li>
+            <li>✅ Recalcul automatique quand le montant ou l'acompte change</li>
+            <li>✅ Affichage du calcul : "Montant total - Acompte = Reste ÷ Échéances"</li>
+            <li>✅ Statut spécial "Échéance programmée" avec badge bleu</li>
+            <li>✅ L'utilisateur peut marquer chaque échéance comme payée indépendamment</li>
+        </ul>
+    </div>
+
+    <div class="test-section success">
+        <h2>💰 Gestion des acomptes - IMPLÉMENTÉ</h2>
+        <p><strong>Fonctionnalité ajoutée :</strong> Création automatique de paiements d'acompte séparés.</p>
+        <p><strong>Comment ça marche :</strong></p>
+        <ol>
+            <li>Saisissez un montant d'acompte dans le formulaire</li>
+            <li>Le système crée automatiquement deux paiements séparés :</li>
+            <ul>
+                <li><strong>Acompte :</strong> Montant de l'acompte - Échéance immédiate</li>
+                <li><strong>Solde :</strong> Montant restant - Échéance normale</li>
+            </ul>
+            <li>L'utilisateur peut marquer l'acompte comme payé indépendamment</li>
+        </ol>
+        <p><strong>Exemple :</strong> Un paiement de 2000€ avec 500€ d'acompte crée :</p>
+        <ul>
+            <li><strong>Acompte :</strong> 500€ - Référence : REF-001-ACO - Statut : "En attente"</li>
+            <li><strong>Solde :</strong> 1500€ - Référence : REF-001-SOLDE - Statut : "En attente"</li>
+        </ul>
+        <p><strong>Avantages :</strong></p>
+        <ul>
+            <li>✅ Suivi séparé des acomptes et soldes</li>
+            <li>✅ L'utilisateur contrôle quand marquer l'acompte comme payé</li>
+            <li>✅ Bouton "Suggérer X€" pour proposer 20% du prix formation</li>
+            <li>✅ Badges visuels pour distinguer acomptes et soldes</li>
+            <li>✅ Bouton "Voir paiements liés" pour voir l'ensemble</li>
+        </ul>
+    </div>
+
+    <div class="test-section warning">
+        <h2>🎯 Indicateurs visuels - AJOUTÉS</h2>
+        <p><strong>Nouveaux indicateurs :</strong></p>
+        <ul>
+            <li><strong>📅 Paiement échelonné :</strong> Badge bleu pour les échéances</li>
+            <li><strong>⚠️ En retard :</strong> Texte rouge pour les échéances dépassées</li>
+            <li><strong>Voir toutes les échéances :</strong> Bouton pour voir les échéances liées</li>
+        </ul>
+    </div>
+
+    <div class="test-section success">
+        <h2>🔄 Synchronisation - MAINTENUE</h2>
+        <p><strong>Toutes les fonctionnalités de synchronisation sont préservées :</strong></p>
+        <ul>
+            <li>✅ Affichage du prix formation et reste à payer</li>
+            <li>✅ Bouton "Utiliser X€" pour pré-remplir le montant</li>
+            <li>✅ Historique des paiements précédents</li>
+            <li>✅ Synchronisation avec les autres modules (Clients, Formations, Inscriptions)</li>
+        </ul>
+    </div>
+
+    <div class="test-section success">
+        <h2>📱 Interface utilisateur - AMÉLIORÉE</h2>
+        <p><strong>Problème résolu :</strong> Les fenêtres modales devenaient trop hautes et les boutons sortaient de l'écran.</p>
+        <p><strong>Solution implémentée :</strong></p>
+        <ul>
+            <li>✅ Hauteur maximale des modals : 90% de la hauteur de l'écran</li>
+            <li>✅ Scroll automatique pour le contenu long</li>
+            <li>✅ Boutons "Annuler" et "Enregistrer" fixés en bas</li>
+            <li>✅ Bordure supérieure pour séparer les boutons du contenu</li>
+            <li>✅ Échéances dans un conteneur scrollable avec hauteur maximale</li>
+            <li>✅ Taille de police réduite pour les échéances (plus compact)</li>
+        </ul>
+        <p><strong>Modals corrigés :</strong></p>
+        <ul>
+            <li>✅ Modal de création de paiement</li>
+            <li>✅ Modal de détails de paiement</li>
+            <li>✅ Modal d'édition de paiement</li>
+            <li>✅ Modal d'import de paiements</li>
+        </ul>
+    </div>
+
+    <div class="test-section success">
+        <h2>🔗 Synchronisation Clients - CORRIGÉE</h2>
+        <p><strong>Problème résolu :</strong> Les paiements n'étaient pas synchronisés avec la gestion des clients (montants, formations).</p>
+        <p><strong>Solution implémentée :</strong></p>
+        <ul>
+            <li>✅ Synchronisation automatique lors de la création de paiements</li>
+            <li>✅ Synchronisation lors du marquage "Marquer payé"</li>
+            <li>✅ Mise à jour du totalDepense du client</li>
+            <li>✅ Ajout automatique de la formation dans la liste des formations du client</li>
+            <li>✅ Mise à jour de la date de dernière activité</li>
+            <li>✅ Gestion correcte du format "Prénom Nom - email"</li>
+        </ul>
+    </div>
+
+    <div class="test-section success">
+        <h2>📋 Validation Inscriptions - AJOUTÉE</h2>
+        <p><strong>Problème résolu :</strong> Les paiements pouvaient être créés sans inscription existante.</p>
+        <p><strong>Solution implémentée :</strong></p>
+        <ul>
+            <li>✅ Vérification automatique de l'existence d'une inscription</li>
+            <li>✅ Message d'information sur le statut d'inscription</li>
+            <li>✅ Validation empêchant la création de paiements sans inscription</li>
+            <li>✅ Bouton "Créer inscription" pour rediriger vers la page Inscriptions</li>
+            <li>✅ Pré-remplissage automatique du formulaire d'inscription</li>
+            <li>✅ Transfert des données client/formation/prix</li>
+        </ul>
+        <p><strong>Workflow amélioré :</strong></p>
+        <ol>
+            <li>1. Sélectionner client et formation dans Paiements</li>
+            <li>2. Système vérifie si une inscription existe</li>
+            <li>3. Si pas d'inscription : bouton "Créer inscription"</li>
+            <li>4. Redirection vers Inscriptions avec données pré-remplies</li>
+            <li>5. Retour vers Paiements pour créer le paiement</li>
+        </ol>
+    </div>
+
+    <div class="test-section success">
+        <h2>📊 Vue Tableau - OPTIMISÉE</h2>
+        <p><strong>Amélioration majeure :</strong> La vue tableau affiche maintenant les informations les plus pertinentes pour la gestion des paiements.</p>
+        <p><strong>Nouvelles colonnes optimisées :</strong></p>
+        <ul>
+            <li>✅ <strong>Client</strong> : Nom + Email + Formation (compact)</li>
+            <li>✅ <strong>Montant</strong> : Montant + Type de paiement</li>
+            <li>✅ <strong>Reste à payer</strong> : Calcul automatique + Progression (payé/total)</li>
+            <li>✅ <strong>Mode</strong> : Icône + Nom du mode de paiement</li>
+            <li>✅ <strong>Statut</strong> : Badge coloré + Boutons contextuels pour échéances/acomptes</li>
+            <li>✅ <strong>Dates</strong> : Échéance + Date de paiement (si payé)</li>
+            <li>✅ <strong>Actions</strong> : Voir, Modifier, Marquer payé, Supprimer</li>
+        </ul>
+        <p><strong>Fonctionnalités avancées :</strong></p>
+        <ul>
+            <li>✅ <strong>Calculs automatiques</strong> : Reste à payer, total payé, prix formation</li>
+            <li>✅ <strong>Indicateurs visuels</strong> : Couleurs pour reste à payer (orange si > 0, vert si = 0)</li>
+            <li>✅ <strong>Boutons contextuels</strong> : "Voir échéances" et "Voir liés" pour paiements multiples</li>
+            <li>✅ <strong>Actions intégrées</strong> : Marquer payé directement depuis le tableau</li>
+            <li>✅ <strong>Synchronisation</strong> : Mise à jour automatique des clients lors des actions</li>
+        </ul>
+    </div>
+
+    <div class="test-section success">
+        <h2>🔍 Modal Détails - ENRICHIE</h2>
+        <p><strong>Amélioration majeure :</strong> Le modal de détails affiche maintenant toutes les informations pertinentes de manière organisée.</p>
+        <p><strong>Nouvelle structure :</strong></p>
+        <ul>
+            <li>✅ <strong>En-tête visuel</strong> : Formation + Client + Montant + Statut (gradient bleu)</li>
+            <li>✅ <strong>Informations de paiement</strong> : Type, Mode, Référence (avec icônes)</li>
+            <li>✅ <strong>Dates</strong> : Échéance et date de paiement (format français)</li>
+            <li>✅ <strong>Situation financière</strong> : Prix total, total payé, reste à payer</li>
+            <li>✅ <strong>Paiements liés</strong> : Échéances et acomptes/soldes associés</li>
+        </ul>
+        <p><strong>Fonctionnalités avancées :</strong></p>
+        <ul>
+            <li>✅ <strong>Calculs en temps réel</strong> : Total payé, nombre de paiements, reste</li>
+            <li>✅ <strong>Affichage conditionnel</strong> : Paiements liés seulement si pertinent</li>
+            <li>✅ <strong>Indicateurs visuels</strong> : Couleurs pour dates de paiement, statuts</li>
+            <li>✅ <strong>Layout responsive</strong> : 2 colonnes sur desktop, 1 sur mobile</li>
+            <li>✅ <strong>Informations détaillées</strong> : Tous les paiements liés avec statuts</li>
+        </ul>
+    </div>
+
+    <div class="test-section info">
+        <h2>📋 Instructions de test</h2>
+        <p><strong>Pour tester les nouvelles fonctionnalités :</strong></p>
+        <ol>
+            <li>Allez dans la page "Paiements"</li>
+            <li>Cliquez sur "+ Nouveau Paiement"</li>
+            <li>Sélectionnez un client et une formation</li>
+            <li>Vérifiez que les informations de paiement s'affichent</li>
+            <li><strong>Test acompte :</strong> Saisissez un acompte et cliquez "Suggérer X€"</li>
+            <li>Enregistrez et vérifiez que 2 paiements apparaissent (Acompte + Solde)</li>
+            <li><strong>Test échéances :</strong> Cochez "Paiement en plusieurs fois"</li>
+            <li>Configurez 3 échéances et enregistrez</li>
+            <li>Vérifiez que 3 paiements apparaissent dans la liste</li>
+            <li>Cliquez sur "Marquer payé" sur une échéance ou un acompte</li>
+            <li>Vérifiez que le statut change à "Payé"</li>
+        </ol>
+    </div>
+
+    <script>
+        console.log("🧪 Test des fonctionnalités de paiement - Prêt !");
+        console.log("✅ Bouton 'Marquer payé' fonctionnel");
+        console.log("📅 Paiements en plusieurs fois améliorés");
+        console.log("💰 Gestion des acomptes implémentée");
+        console.log("🎯 Indicateurs visuels ajoutés");
+        console.log("📱 Interface utilisateur améliorée");
+        console.log("🔗 Synchronisation clients corrigée");
+        console.log("📋 Validation inscriptions ajoutée");
+        console.log("📊 Vue tableau optimisée");
+        console.log("🔍 Modal détails enrichie");
+        console.log("🔄 Synchronisation maintenue");
+    </script>
+</body>
+</html> 

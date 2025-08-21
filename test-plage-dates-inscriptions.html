@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Plage de Dates pour Inscriptions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .feature {
+            background-color: #f0f8ff;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #007acc;
+        }
+        .test-step {
+            background-color: #fff3cd;
+            padding: 10px;
+            margin: 5px 0;
+            border-left: 4px solid #ffc107;
+        }
+        .warning {
+            background-color: #f8d7da;
+            padding: 10px;
+            margin: 5px 0;
+            border-left: 4px solid #dc3545;
+        }
+        .success {
+            background-color: #d4edda;
+            padding: 10px;
+            margin: 5px 0;
+            border-left: 4px solid #28a745;
+        }
+        code {
+            background-color: #f8f9fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test - Plage de Dates pour Inscriptions</h1>
+    
+    <div class="section">
+        <h2>Objectif</h2>
+        <p>Permettre aux utilisateurs de filtrer les inscriptions par plage de dates en plus du filtrage par date unique existant.</p>
+    </div>
+
+    <div class="section">
+        <h2>Nouvelles Fonctionnalités</h2>
+        
+        <div class="feature">
+            <h3>1. Toggle Plage de Dates</h3>
+            <p><strong>Emplacement :</strong> En-tête de la page Inscriptions, section "Filtre par date"</p>
+            <p><strong>Fonctionnalité :</strong> Checkbox pour activer/désactiver le mode plage de dates</p>
+            <p><strong>Comportement :</strong> Bascule entre date unique et plage de dates</p>
+        </div>
+
+        <div class="feature">
+            <h3>2. Sélecteurs de Plage</h3>
+            <p><strong>Date de début :</strong> Input de type date pour sélectionner la date de début</p>
+            <p><strong>Date de fin :</strong> Input de type date pour sélectionner la date de fin</p>
+            <p><strong>Affichage :</strong> "Du [date début] au [date fin]" en format français</p>
+        </div>
+
+        <div class="feature">
+            <h3>3. Logique de Filtrage</h3>
+            <p><strong>Mode date unique :</strong> Filtre par date d'inscription exacte</p>
+            <p><strong>Mode plage :</strong> Filtre les inscriptions entre startDate et endDate inclus</p>
+            <p><strong>Combinaison :</strong> Le filtrage par plage se combine avec la recherche textuelle</p>
+        </div>
+
+        <div class="feature">
+            <h3>4. Indicateur de Filtre</h3>
+            <p><strong>Affichage :</strong> "(filtré)" apparaît à côté de "Total inscriptions"</p>
+            <p><strong>Conditions :</strong> Quand une date unique différente d'aujourd'hui OU une plage de dates est active</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Instructions de Test</h2>
+
+        <div class="test-step">
+            <h3>Test 1 : Interface de Sélection</h3>
+            <ol>
+                <li>Aller sur la page "Inscriptions"</li>
+                <li>Dans l'en-tête, section "Filtre par date"</li>
+                <li>Vérifier que la checkbox "Plage de dates" est présente</li>
+                <li>Vérifier que par défaut, le mode "Date unique" est actif</li>
+                <li>Vérifier que l'input de date unique est visible</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Test 2 : Activation du Mode Plage</h3>
+            <ol>
+                <li>Cocher la checkbox "Plage de dates"</li>
+                <li>Vérifier que l'interface change :
+                    <ul>
+                        <li>L'input de date unique disparaît</li>
+                        <li>Deux inputs de date apparaissent (début et fin)</li>
+                        <li>Le texte "Plage de dates" s'affiche</li>
+                        <li>L'affichage "Du [date] au [date]" apparaît</li>
+                    </ul>
+                </li>
+                <li>Vérifier que les dates par défaut sont aujourd'hui</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Test 3 : Sélection de Plage</h3>
+            <ol>
+                <li>En mode plage de dates</li>
+                <li>Changer la date de début (ex: il y a 7 jours)</li>
+                <li>Changer la date de fin (ex: aujourd'hui)</li>
+                <li>Vérifier que l'affichage se met à jour : "Du [date début] au [date fin]"</li>
+                <li>Vérifier que la liste des inscriptions se filtre automatiquement</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Test 4 : Filtrage des Données</h3>
+            <ol>
+                <li>Définir une plage de dates avec des inscriptions existantes</li>
+                <li>Vérifier que seules les inscriptions dans la plage s'affichent</li>
+                <li>Vérifier que les statistiques se mettent à jour :
+                    <ul>
+                        <li>Total inscriptions (avec indicateur "filtré")</li>
+                        <li>Confirmées</li>
+                        <li>En attente</li>
+                        <li>Total CA</li>
+                    </ul>
+                </li>
+                <li>Vérifier que la recherche textuelle fonctionne toujours</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Test 5 : Retour au Mode Date Unique</h3>
+            <ol>
+                <li>Décocher la checkbox "Plage de dates"</li>
+                <li>Vérifier que l'interface revient au mode date unique</li>
+                <li>Vérifier que l'input de date unique réapparaît</li>
+                <li>Vérifier que le filtrage fonctionne par date unique</li>
+                <li>Vérifier que les statistiques se mettent à jour</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Test 6 : Plage Invalide</h3>
+            <ol>
+                <li>En mode plage de dates</li>
+                <li>Définir une date de fin antérieure à la date de début</li>
+                <li>Vérifier que le filtrage fonctionne correctement (aucune inscription)</li>
+                <li>Vérifier que les statistiques affichent 0</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Test 7 : Combinaison avec Recherche</h3>
+            <ol>
+                <li>Activer une plage de dates</li>
+                <li>Utiliser la barre de recherche pour filtrer par client/formation</li>
+                <li>Vérifier que les deux filtres se combinent</li>
+                <li>Vérifier que seules les inscriptions correspondant aux deux critères s'affichent</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Comportement Attendu</h2>
+
+        <div class="success">
+            <h3>✅ Fonctionnalités qui doivent fonctionner</h3>
+            <ul>
+                <li>Le toggle entre date unique et plage de dates fonctionne</li>
+                <li>Les sélecteurs de dates sont fonctionnels</li>
+                <li>Le filtrage par plage fonctionne correctement</li>
+                <li>L'indicateur "(filtré)" apparaît quand approprié</li>
+                <li>Les statistiques se mettent à jour selon le filtre</li>
+                <li>La recherche textuelle se combine avec le filtre de dates</li>
+                <li>L'interface est intuitive et responsive</li>
+            </ul>
+        </div>
+
+        <div class="warning">
+            <h3>⚠️ Points d'attention</h3>
+            <ul>
+                <li>Les dates par défaut sont initialisées à aujourd'hui</li>
+                <li>Le filtrage inclut les dates de début et de fin (inclusif)</li>
+                <li>Une plage invalide (fin < début) ne cause pas d'erreur</li>
+                <li>Le mode date unique reste le mode par défaut</li>
+                <li>Les filtres se combinent avec la recherche existante</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Scénarios de Test</h2>
+
+        <div class="test-step">
+            <h3>Scénario 1 : Analyse Hebdomadaire</h3>
+            <ol>
+                <li>Définir une plage de 7 jours (lundi au dimanche)</li>
+                <li>Vérifier que toutes les inscriptions de la semaine s'affichent</li>
+                <li>Analyser les statistiques de la semaine</li>
+                <li>Exporter ou imprimer les données si nécessaire</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Scénario 2 : Analyse Mensuelle</h3>
+            <ol>
+                <li>Définir une plage du 1er au dernier jour du mois</li>
+                <li>Vérifier que toutes les inscriptions du mois s'affichent</li>
+                <li>Comparer avec les données du mois précédent</li>
+                <li>Analyser les tendances mensuelles</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Scénario 3 : Recherche Spécifique</h3>
+            <ol>
+                <li>Définir une plage de dates</li>
+                <li>Rechercher un client spécifique</li>
+                <li>Vérifier que seules les inscriptions du client dans la plage s'affichent</li>
+                <li>Analyser l'activité du client sur la période</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Scénario 4 : Comparaison de Périodes</h3>
+            <ol>
+                <li>Analyser une première période (ex: janvier)</li>
+                <li>Noter les statistiques</li>
+                <li>Changer la plage pour une deuxième période (ex: février)</li>
+                <li>Comparer les statistiques entre les deux périodes</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Validation</h2>
+        <p>Après avoir effectué tous les tests, vérifiez que :</p>
+        <ul>
+            <li>✅ Le toggle entre modes fonctionne correctement</li>
+            <li>✅ Les sélecteurs de dates sont fonctionnels</li>
+            <li>✅ Le filtrage par plage fonctionne</li>
+            <li>✅ L'indicateur de filtre apparaît correctement</li>
+            <li>✅ Les statistiques se mettent à jour</li>
+            <li>✅ La recherche se combine avec le filtre de dates</li>
+            <li>✅ L'interface est intuitive</li>
+            <li>✅ Les performances restent bonnes</li>
+            <li>✅ Aucune erreur console n'apparaît</li>
+            <li>✅ L'expérience utilisateur est fluide</li>
+        </ul>
+    </div>
+</body>
+</html> 

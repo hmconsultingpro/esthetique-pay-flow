@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Échéances Programmées - Nouvelles Fonctionnalités</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+        .test-section.success {
+            background-color: #f0f9ff;
+            border-left-color: #3b82f6;
+        }
+        .test-section.info {
+            background-color: #fef3c7;
+            border-left-color: #f59e0b;
+        }
+        .test-section h2 {
+            margin-top: 0;
+            color: #1f2937;
+        }
+        .test-section ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .test-section li {
+            margin: 5px 0;
+        }
+        .code-block {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .feature-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .feature-card h3 {
+            margin-top: 0;
+            color: #374151;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .status-success {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        .status-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        .status-scheduled {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Échéances Programmées - Nouvelles Fonctionnalités</h1>
+        <p><em>Documentation des améliorations apportées à la gestion des échéances programmées et standardisation des statuts</em></p>
+
+        <div class="test-section success">
+            <h2>📅 Confirmation des Échéances Programmées - AJOUTÉE</h2>
+            <p><strong>Nouvelle fonctionnalité :</strong> Possibilité de confirmer manuellement les paiements d'échéances programmées.</p>
+            <p><strong>Fonctionnalités implémentées :</strong></p>
+            <ul>
+                <li>✅ <strong>Bouton "Confirmer paiement"</strong> : Apparaît uniquement pour les échéances programmées</li>
+                <li>✅ <strong>Mise à jour automatique</strong> : Statut passe de "Échéance programmée" à "Payé"</li>
+                <li>✅ <strong>Date de paiement</strong> : Automatiquement définie à la date actuelle</li>
+                <li>✅ <strong>Synchronisation clients</strong> : Mise à jour du totalDepense et derniereActivite</li>
+                <li>✅ <strong>Persistance</strong> : Sauvegarde automatique dans localStorage</li>
+                <li>✅ <strong>Interface visuelle</strong> : Bouton bleu distinctif pour les échéances programmées</li>
+            </ul>
+            <p><strong>Workflow utilisateur :</strong></p>
+            <ol>
+                <li>1. L'utilisateur voit une échéance programmée dans la liste</li>
+                <li>2. Le bouton "Confirmer paiement" apparaît (bleu)</li>
+                <li>3. Clic sur le bouton → Statut passe à "Payé"</li>
+                <li>4. Date de paiement automatiquement ajoutée</li>
+                <li>5. Synchronisation avec les données client</li>
+            </ol>
+        </div>
+
+        <div class="test-section success">
+            <h2>🔄 Standardisation des Statuts - IMPLÉMENTÉE</h2>
+            <p><strong>Amélioration majeure :</strong> Centralisation et standardisation de tous les statuts dans l'application.</p>
+            <p><strong>Fonctionnalités implémentées :</strong></p>
+            <ul>
+                <li>✅ <strong>Fichier de constantes</strong> : `src/lib/constants.ts` centralise tous les statuts</li>
+                <li>✅ <strong>Statuts de paiement</strong> : Payé, En attente, En retard, Échéance programmée, Annulé</li>
+                <li>✅ <strong>Statuts d'inscription</strong> : Confirmée, En cours, En attente, Annulée</li>
+                <li>✅ <strong>Statuts de formation</strong> : Active, Complète, Archivée</li>
+                <li>✅ <strong>Statuts de client</strong> : Actif, Inactif</li>
+                <li>✅ <strong>Fonctions standardisées</strong> : getStatusColor() et getStatusIcon()</li>
+            </ul>
+            <p><strong>Avantages obtenus :</strong></p>
+            <ul>
+                <li>🔄 <strong>Cohérence</strong> : Mêmes statuts partout dans l'application</li>
+                <li>🔧 <strong>Maintenance</strong> : Modification centralisée des statuts</li>
+                <li>🎨 <strong>Interface uniforme</strong> : Couleurs et icônes cohérentes</li>
+                <li>🐛 <strong>Moins d'erreurs</strong> : Pas de fautes de frappe dans les statuts</li>
+            </ul>
+        </div>
+
+        <div class="test-section success">
+            <h2>📊 Statuts de Paiement Standardisés</h2>
+            <p><strong>Nouveaux statuts unifiés :</strong></p>
+            <div class="code-block">
+// Statuts de paiement standardisés
+export const PAYMENT_STATUS = {
+  PAID: "Payé",
+  PENDING: "En attente", 
+  OVERDUE: "En retard",
+  SCHEDULED: "Échéance programmée",
+  CANCELLED: "Annulé"
+} as const;
+
+// Couleurs standardisées
+export const getStatusColor = (status: string) => {
+  switch (status) {
+    case PAYMENT_STATUS.PAID: return "bg-green-500 text-white";
+    case PAYMENT_STATUS.PENDING: return "bg-yellow-500 text-white";
+    case PAYMENT_STATUS.OVERDUE: return "bg-red-500 text-white";
+    case PAYMENT_STATUS.SCHEDULED: return "bg-blue-500 text-white";
+    case PAYMENT_STATUS.CANCELLED: return "bg-gray-500 text-white";
+    default: return "bg-gray-500 text-white";
+  }
+};
+            </div>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>🎯 Fonctionnalité de confirmation</h3>
+                <ul>
+                    <li>Bouton "Confirmer paiement" bleu</li>
+                    <li>Apparaît uniquement pour échéances programmées</li>
+                    <li>Mise à jour automatique du statut</li>
+                    <li>Synchronisation avec les clients</li>
+                    <li>Persistance des données</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h3>🔄 Standardisation</h3>
+                <ul>
+                    <li>Constantes centralisées</li>
+                    <li>Fonctions standardisées</li>
+                    <li>Cohérence inter-pages</li>
+                    <li>Maintenance simplifiée</li>
+                    <li>Interface uniforme</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h3>📱 Expérience utilisateur</h3>
+                <ul>
+                    <li>Workflow intuitif</li>
+                    <li>Feedback visuel clair</li>
+                    <li>Actions contextuelles</li>
+                    <li>Confirmation immédiate</li>
+                    <li>Synchronisation temps réel</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="test-section info">
+            <h2>🧪 Instructions de test</h2>
+            <p><strong>Pour tester les nouvelles fonctionnalités :</strong></p>
+            <ol>
+                <li><strong>Créer une échéance programmée :</strong>
+                    <ul>
+                        <li>Aller dans "Paiements" → "Nouveau Paiement"</li>
+                        <li>Cocher "Paiement en plusieurs fois"</li>
+                        <li>Remplir les détails et enregistrer</li>
+                        <li>Vérifier que les échéances apparaissent avec statut "Échéance programmée"</li>
+                    </ul>
+                </li>
+                <li><strong>Confirmer une échéance :</strong>
+                    <ul>
+                        <li>Dans la vue tableau ou carte, chercher une échéance programmée</li>
+                        <li>Vérifier la présence du bouton "Confirmer paiement" (bleu)</li>
+                        <li>Cliquer sur le bouton</li>
+                        <li>Vérifier que le statut passe à "Payé"</li>
+                        <li>Vérifier que la date de paiement est ajoutée</li>
+                    </ul>
+                </li>
+                <li><strong>Vérifier la synchronisation :</strong>
+                    <ul>
+                        <li>Aller dans "Clients"</li>
+                        <li>Vérifier que le totalDepense du client a été mis à jour</li>
+                        <li>Vérifier que derniereActivite a été mise à jour</li>
+                    </ul>
+                </li>
+                <li><strong>Tester la standardisation :</strong>
+                    <ul>
+                        <li>Vérifier que les mêmes statuts apparaissent dans toutes les pages</li>
+                        <li>Vérifier que les couleurs sont cohérentes</li>
+                        <li>Vérifier que les icônes sont uniformes</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <div class="test-section info">
+            <h2>📋 Checklist de validation</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                <div>
+                    <h4>Échéances programmées</h4>
+                    <ul>
+                        <li><span class="status-badge status-success">✅</span> Création fonctionne</li>
+                        <li><span class="status-badge status-success">✅</span> Bouton confirmation visible</li>
+                        <li><span class="status-badge status-success">✅</span> Confirmation fonctionne</li>
+                        <li><span class="status-badge status-success">✅</span> Synchronisation clients</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Standardisation</h4>
+                    <ul>
+                        <li><span class="status-badge status-success">✅</span> Constantes centralisées</li>
+                        <li><span class="status-badge status-success">✅</span> Couleurs cohérentes</li>
+                        <li><span class="status-badge status-success">✅</span> Icônes uniformes</li>
+                        <li><span class="status-badge status-success">✅</span> Pages synchronisées</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Interface utilisateur</h4>
+                    <ul>
+                        <li><span class="status-badge status-success">✅</span> Boutons contextuels</li>
+                        <li><span class="status-badge status-success">✅</span> Feedback visuel</li>
+                        <li><span class="status-badge status-success">✅</span> Workflow intuitif</li>
+                        <li><span class="status-badge status-success">✅</span> Persistance données</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Pages mises à jour</h4>
+                    <ul>
+                        <li><span class="status-badge status-success">✅</span> Paiements</li>
+                        <li><span class="status-badge status-success">✅</span> Inscriptions</li>
+                        <li><span class="status-badge status-success">✅</span> Formations</li>
+                        <li><span class="status-badge status-success">✅</span> Closing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section info">
+            <h2>🔧 Détails techniques</h2>
+            <p><strong>Fonction de confirmation :</strong></p>
+            <div class="code-block">
+const confirmScheduledPayment = (paiementId: number) => {
+  const updatedPaiements = paiements.map(p => {
+    if (p.id === paiementId) {
+      return {
+        ...p,
+        statut: PAYMENT_STATUS.PAID,
+        datePaiement: new Date().toISOString().split('T')[0]
+      };
+    }
+    return p;
+  });
+  setPaiements(updatedPaiements);
+  localStorage.setItem('paiements', JSON.stringify(updatedPaiements));
+  
+  // Synchroniser avec les clients
+  // ... logique de mise à jour des clients
+};
+            </div>
+            <p><strong>Utilisation des constantes :</strong></p>
+            <div class="code-block">
+// Au lieu de chaînes de caractères
+p.statut === "Payé"
+
+// Utilisation des constantes
+p.statut === PAYMENT_STATUS.PAID
+
+// Couleurs standardisées
+getStatusColor(PAYMENT_STATUS.SCHEDULED) // "bg-blue-500 text-white"
+            </div>
+        </div>
+
+        <script>
+            console.log("📅 Confirmation des échéances programmées ajoutée");
+            console.log("🔄 Standardisation des statuts implémentée");
+            console.log("✅ Fonctionnalités complètes et fonctionnelles");
+        </script>
+    </div>
+</body>
+</html> 

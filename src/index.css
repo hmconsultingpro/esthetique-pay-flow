@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* My Esthetic Travel - Design System
+All colors MUST be HSL.
+Inspired by the turquoise/teal aesthetic */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 210 6% 21%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 6% 21%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 6% 21%;
+
+    /* My Esthetic Travel brand colors - turquoise/teal theme */
+    --primary: 174 72% 46%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 174 72% 56%;
+    --primary-dark: 174 72% 36%;
+
+    --secondary: 174 72% 96%;
+    --secondary-foreground: 174 72% 16%;
+
+    --muted: 174 20% 96%;
+    --muted-foreground: 210 6% 46%;
+
+    --accent: 174 72% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 174 20% 91%;
+    --input: 174 20% 91%;
+    --ring: 174 72% 46%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Beautiful gradients for the aesthetic travel theme */
+    --gradient-primary: linear-gradient(135deg, hsl(174 72% 46%), hsl(174 72% 56%));
+    --gradient-secondary: linear-gradient(135deg, hsl(174 20% 96%), hsl(174 72% 96%));
+    --gradient-hero: linear-gradient(135deg, hsl(174 72% 46%), hsl(180 72% 52%), hsl(186 72% 58%));
+    
+    /* Elegant shadows with brand colors */
+    --shadow-elegant: 0 10px 30px -10px hsl(174 72% 46% / 0.2);
+    --shadow-glow: 0 0 40px hsl(174 72% 56% / 0.15);
+    --shadow-card: 0 4px 20px -4px hsl(174 20% 46% / 0.1);
+
+    /* Smooth transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 210 6% 7%;
+    --foreground: 174 20% 95%;
+
+    --card: 210 6% 10%;
+    --card-foreground: 174 20% 95%;
+
+    --popover: 210 6% 10%;
+    --popover-foreground: 174 20% 95%;
+
+    --primary: 174 72% 56%;
+    --primary-foreground: 210 6% 7%;
+    --primary-glow: 174 72% 66%;
+    --primary-dark: 174 72% 46%;
+
+    --secondary: 210 6% 15%;
+    --secondary-foreground: 174 20% 85%;
+
+    --muted: 210 6% 15%;
+    --muted-foreground: 174 10% 65%;
+
+    --accent: 174 72% 60%;
+    --accent-foreground: 210 6% 7%;
+
+    --destructive: 0 84% 70%;
+    --destructive-foreground: 210 6% 7%;
+
+    --border: 210 6% 20%;
+    --input: 210 6% 20%;
+    --ring: 174 72% 56%;
+
+    --success: 142 76% 46%;
+    --success-foreground: 210 6% 7%;
+    
+    --warning: 38 92% 60%;
+    --warning-foreground: 210 6% 7%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(174 72% 56%), hsl(174 72% 66%));
+    --gradient-secondary: linear-gradient(135deg, hsl(210 6% 15%), hsl(210 6% 20%));
+    --gradient-hero: linear-gradient(135deg, hsl(174 72% 56%), hsl(180 72% 62%), hsl(186 72% 68%));
+    
+    --shadow-elegant: 0 10px 30px -10px hsl(174 72% 56% / 0.3);
+    --shadow-glow: 0 0 40px hsl(174 72% 66% / 0.25);
+    --shadow-card: 0 4px 20px -4px hsl(174 20% 56% / 0.15);
+
+    --sidebar-background: 210 6% 8%;
+    --sidebar-foreground: 174 20% 85%;
+    --sidebar-primary: 174 72% 56%;
+    --sidebar-primary-foreground: 210 6% 7%;
+    --sidebar-accent: 210 6% 12%;
+    --sidebar-accent-foreground: 174 20% 85%;
+    --sidebar-border: 210 6% 18%;
+    --sidebar-ring: 174 72% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}

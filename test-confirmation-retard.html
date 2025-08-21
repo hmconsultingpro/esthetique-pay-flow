@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Confirmation des Paiements en Retard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .feature {
+            background-color: #f0f8ff;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #007acc;
+        }
+        .test-step {
+            background-color: #fff3cd;
+            padding: 10px;
+            margin: 5px 0;
+            border-left: 4px solid #ffc107;
+        }
+        .warning {
+            background-color: #f8d7da;
+            padding: 10px;
+            margin: 5px 0;
+            border-left: 4px solid #dc3545;
+        }
+        .success {
+            background-color: #d4edda;
+            padding: 10px;
+            margin: 5px 0;
+            border-left: 4px solid #28a745;
+        }
+        code {
+            background-color: #f8f9fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test - Confirmation des Paiements en Retard</h1>
+    
+    <div class="section">
+        <h2>Objectif</h2>
+        <p>Permettre la confirmation des paiements même après le dépassement de la date d'échéance, en gardant la possibilité de marquer un paiement comme "payé" même s'il est en retard.</p>
+    </div>
+
+    <div class="section">
+        <h2>Modifications Apportées</h2>
+        
+        <div class="feature">
+            <h3>1. Bouton "Marquer payé" - Vue Cartes</h3>
+            <p><strong>Avant :</strong> Le bouton n'apparaissait que pour les paiements "En attente"</p>
+            <p><strong>Après :</strong> Le bouton apparaît maintenant pour les paiements "En attente" ET "En retard"</p>
+            <code>{(paiement.statut === "En attente" || paiement.statut === "En retard") && (...)}</code>
+        </div>
+
+        <div class="feature">
+            <h3>2. Bouton "Confirmer paiement" - Vue Cartes</h3>
+            <p><strong>Avant :</strong> Le bouton n'apparaissait que pour les échéances programmées</p>
+            <p><strong>Après :</strong> Le bouton apparaît maintenant pour les échéances programmées ET en retard</p>
+            <code>{(paiement.statut === PAYMENT_STATUS.SCHEDULED || paiement.statut === PAYMENT_STATUS.OVERDUE) && (...)}</code>
+        </div>
+
+        <div class="feature">
+            <h3>3. Bouton "Marquer comme payé" - Vue Tableau</h3>
+            <p><strong>Avant :</strong> Le bouton n'apparaissait que pour les paiements "En attente"</p>
+            <p><strong>Après :</strong> Le bouton apparaît maintenant pour les paiements "En attente" ET "En retard"</p>
+            <code>{(row.statut === "En attente" || row.statut === "En retard") && (...)}</code>
+        </div>
+
+        <div class="feature">
+            <h3>4. Nouveau Bouton "Confirmer paiement" - Vue Tableau</h3>
+            <p><strong>Nouveau :</strong> Ajout d'un bouton "Confirmer paiement" dans la vue tableau pour les échéances programmées et en retard</p>
+            <code>{(row.statut === "Échéance programmée" || row.statut === "En retard") && (...)}</code>
+        </div>
+
+        <div class="feature">
+            <h3>5. Nouveau Bouton "Marquer non payé" - Vue Cartes</h3>
+            <p><strong>Nouveau :</strong> Ajout d'un bouton "Marquer non payé" pour les paiements confirmés comme payés</p>
+            <code>{paiement.statut === "Payé" && (...)}</code>
+        </div>
+
+        <div class="feature">
+            <h3>6. Nouveau Bouton "Marquer comme non payé" - Vue Tableau</h3>
+            <p><strong>Nouveau :</strong> Ajout d'un bouton "Marquer comme non payé" dans la vue tableau pour les paiements confirmés</p>
+            <code>{row.statut === "Payé" && (...)}</code>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Instructions de Test</h2>
+
+        <div class="test-step">
+            <h3>Test 1 : Paiement en Retard - Vue Cartes</h3>
+            <ol>
+                <li>Aller sur la page "Paiements"</li>
+                <li>Passer en vue "Cartes"</li>
+                <li>Identifier un paiement avec le statut "En retard" (badge rouge)</li>
+                <li>Vérifier que le bouton "Marquer payé" est visible</li>
+                <li>Cliquer sur "Marquer payé"</li>
+                <li>Vérifier que le statut change vers "Payé"</li>
+                <li>Vérifier que la date de paiement est mise à jour</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Test 2 : Échéance Programmée en Retard - Vue Cartes</h3>
+            <ol>
+                <li>Identifier un paiement avec le statut "En retard" et le type "Échéance programmée"</li>
+                <li>Vérifier que le bouton "Confirmer paiement" est visible</li>
+                <li>Cliquer sur "Confirmer paiement"</li>
+                <li>Vérifier que le statut change vers "Payé"</li>
+                <li>Vérifier que la date de paiement est mise à jour</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Test 3 : Paiement en Retard - Vue Tableau</h3>
+            <ol>
+                <li>Passer en vue "Tableau"</li>
+                <li>Identifier un paiement avec le statut "En retard"</li>
+                <li>Vérifier que le bouton "Marquer comme payé" (icône ✓) est visible dans la colonne Actions</li>
+                <li>Cliquer sur le bouton</li>
+                <li>Vérifier que le statut change vers "Payé"</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Test 4 : Échéance Programmée en Retard - Vue Tableau</h3>
+            <ol>
+                <li>Identifier un paiement avec le statut "En retard" et le type "Échéance programmée"</li>
+                <li>Vérifier que le bouton "Confirmer paiement" (icône calendrier) est visible</li>
+                <li>Cliquer sur le bouton</li>
+                <li>Vérifier que le statut change vers "Payé"</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Test 5 : Synchronisation Client</h3>
+            <ol>
+                <li>Confirmer un paiement en retard</li>
+                <li>Aller sur la page "Clients"</li>
+                <li>Trouver le client concerné</li>
+                <li>Vérifier que le "Total dépense" a été mis à jour</li>
+                <li>Vérifier que la "Dernière activité" a été mise à jour</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Test 6 : Marquer comme non payé - Vue Cartes</h3>
+            <ol>
+                <li>Identifier un paiement avec le statut "Payé"</li>
+                <li>Vérifier que le bouton "Marquer non payé" (orange) est visible</li>
+                <li>Cliquer sur "Marquer non payé"</li>
+                <li>Vérifier que le statut change vers "En attente"</li>
+                <li>Vérifier que la date de paiement est supprimée</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Test 7 : Marquer comme non payé - Vue Tableau</h3>
+            <ol>
+                <li>Passer en vue "Tableau"</li>
+                <li>Identifier un paiement avec le statut "Payé"</li>
+                <li>Vérifier que le bouton "Marquer comme non payé" (icône X orange) est visible</li>
+                <li>Cliquer sur le bouton</li>
+                <li>Vérifier que le statut change vers "En attente"</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Comportement Attendu</h2>
+
+        <div class="success">
+            <h3>✅ Fonctionnalités qui doivent fonctionner</h3>
+            <ul>
+                <li>Les boutons "Marquer payé" et "Confirmer paiement" apparaissent pour les paiements en retard</li>
+                <li>Le clic sur ces boutons change le statut vers "Payé"</li>
+                <li>La date de paiement est automatiquement mise à jour à la date du jour</li>
+                <li>La synchronisation avec les clients fonctionne (total dépense, dernière activité)</li>
+                <li>Les paiements confirmés ne sont plus marqués comme "En retard"</li>
+            </ul>
+        </div>
+
+        <div class="warning">
+            <h3>⚠️ Points d'attention</h3>
+            <ul>
+                <li>Les paiements déjà confirmés comme "Payé" ne peuvent pas être marqués à nouveau</li>
+                <li>La détection automatique des échéances en retard continue de fonctionner</li>
+                <li>Les statistiques (total encaissé, en attente, en retard) sont mises à jour automatiquement</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Scénarios de Test</h2>
+
+        <div class="test-step">
+            <h3>Scénario 1 : Paiement d'acompte en retard</h3>
+            <ol>
+                <li>Créer un paiement d'acompte avec une date d'échéance passée</li>
+                <li>Attendre que le système le marque comme "En retard"</li>
+                <li>Confirmer le paiement</li>
+                <li>Vérifier que le statut devient "Payé"</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Scénario 2 : Échéance de paiement échelonné en retard</h3>
+            <ol>
+                <li>Créer un paiement échelonné avec des échéances futures</li>
+                <li>Modifier manuellement une date d'échéance pour qu'elle soit passée</li>
+                <li>Attendre que le système le marque comme "En retard"</li>
+                <li>Confirmer l'échéance en retard</li>
+                <li>Vérifier que le statut devient "Payé"</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Scénario 3 : Paiement intégral en retard</h3>
+            <ol>
+                <li>Créer un paiement intégral avec une date d'échéance passée</li>
+                <li>Attendre que le système le marque comme "En retard"</li>
+                <li>Confirmer le paiement</li>
+                <li>Vérifier que le statut devient "Payé"</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Scénario 4 : Annulation d'un paiement confirmé</h3>
+            <ol>
+                <li>Confirmer un paiement (le marquer comme "Payé")</li>
+                <li>Vérifier que le bouton "Marquer non payé" apparaît</li>
+                <li>Cliquer sur "Marquer non payé"</li>
+                <li>Vérifier que le statut revient à "En attente"</li>
+                <li>Vérifier que la date de paiement est supprimée</li>
+                <li>Vérifier que les statistiques client sont mises à jour</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Scénario 5 : Gestion d'erreur de confirmation</h3>
+            <ol>
+                <li>Confirmer un paiement par erreur</li>
+                <li>Utiliser le bouton "Marquer non payé" pour corriger</li>
+                <li>Vérifier que le paiement peut être confirmé à nouveau</li>
+                <li>Vérifier que la synchronisation fonctionne correctement</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Validation</h2>
+        <p>Après avoir effectué tous les tests, vérifiez que :</p>
+        <ul>
+            <li>✅ Tous les boutons de confirmation apparaissent correctement pour les paiements en retard</li>
+            <li>✅ Les confirmations fonctionnent dans les deux vues (cartes et tableau)</li>
+            <li>✅ Les statuts sont correctement mis à jour</li>
+            <li>✅ La synchronisation avec les clients fonctionne</li>
+            <li>✅ Les statistiques sont mises à jour</li>
+            <li>✅ Aucun paiement confirmé n'est marqué comme "En retard"</li>
+            <li>✅ Le bouton "Marquer non payé" apparaît pour les paiements confirmés</li>
+            <li>✅ L'annulation d'un paiement confirmé fonctionne correctement</li>
+            <li>✅ Les statistiques client sont mises à jour lors de l'annulation</li>
+        </ul>
+    </div>
+</body>
+</html> 

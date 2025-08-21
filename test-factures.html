@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Génération de Factures</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .feature {
+            background-color: #f0f8ff;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #007acc;
+        }
+        .test-step {
+            background-color: #fff3cd;
+            padding: 10px;
+            margin: 5px 0;
+            border-left: 4px solid #ffc107;
+        }
+        .warning {
+            background-color: #f8d7da;
+            padding: 10px;
+            margin: 5px 0;
+            border-left: 4px solid #dc3545;
+        }
+        .success {
+            background-color: #d4edda;
+            padding: 10px;
+            margin: 5px 0;
+            border-left: 4px solid #28a745;
+        }
+        code {
+            background-color: #f8f9fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test - Génération de Factures</h1>
+    
+    <div class="section">
+        <h2>Objectif</h2>
+        <p>Permettre la génération automatique de factures pour les paiements individuels et les factures globales par client/formation, avec des données dynamiques et un design professionnel.</p>
+    </div>
+
+    <div class="section">
+        <h2>Nouvelles Fonctionnalités</h2>
+        
+        <div class="feature">
+            <h3>1. Paramètre TVA</h3>
+            <p><strong>Ajout :</strong> Nouveau paramètre TVA dans la configuration</p>
+            <p><strong>Emplacement :</strong> Page Configuration > Paramètres de l'entreprise</p>
+            <p><strong>Valeur par défaut :</strong> 21%</p>
+        </div>
+
+        <div class="feature">
+            <h3>2. Composant Facture</h3>
+            <p><strong>Fichier :</strong> <code>src/components/Invoice.tsx</code></p>
+            <p><strong>Composants :</strong></p>
+            <ul>
+                <li><code>Invoice</code> - Composant de base pour afficher une facture</li>
+                <li><code>SinglePaymentInvoice</code> - Facture pour un paiement individuel</li>
+                <li><code>GlobalClientInvoice</code> - Facture globale par client/formation</li>
+            </ul>
+            <p><strong>Fonctionnalités :</strong></p>
+            <ul>
+                <li>Génération PDF avec jsPDF et html2canvas</li>
+                <li>Calcul TVA inversé (montants reçus sont TTC)</li>
+                <li>Impression directe</li>
+                <li>Design professionnel format A4</li>
+                <li>Boutons masqués dans le PDF exporté</li>
+                <li>Adresse de l'entreprise en bas de page</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h3>3. Boutons de Facture - Vue Cartes</h3>
+            <p><strong>Emplacement :</strong> Chaque carte de paiement</p>
+            <p><strong>Bouton :</strong> Icône <code>FileText</code> bleue</p>
+            <p><strong>Action :</strong> Génère une facture pour le paiement sélectionné</p>
+        </div>
+
+        <div class="feature">
+            <h3>4. Boutons de Facture - Vue Tableau</h3>
+            <p><strong>Emplacement :</strong> Colonne Actions de chaque ligne</p>
+            <p><strong>Bouton :</strong> Icône <code>FileText</code> bleue</p>
+            <p><strong>Action :</strong> Génère une facture pour le paiement sélectionné</p>
+        </div>
+
+        <div class="feature">
+            <h3>5. Bouton Facture Globale</h3>
+            <p><strong>Emplacement :</strong> En-tête de la page Paiements</p>
+            <p><strong>Bouton :</strong> "Facture Globale" (violet)</p>
+            <p><strong>Action :</strong> Ouvre une modale pour sélectionner client/formation, puis génère une facture avec tous les paiements liés</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Instructions de Test</h2>
+
+        <div class="test-step">
+            <h3>Test 1 : Configuration TVA</h3>
+            <ol>
+                <li>Aller sur la page "Configuration"</li>
+                <li>Dans la section "Paramètres de l'entreprise"</li>
+                <li>Vérifier que le champ "Taux de TVA (%)" est présent</li>
+                <li>Modifier la valeur (ex: 20)</li>
+                <li>Cliquer sur "Sauvegarder les paramètres"</li>
+                <li>Vérifier que la valeur est sauvegardée</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Test 2 : Facture Paiement Individuel - Vue Cartes</h3>
+            <ol>
+                <li>Aller sur la page "Paiements"</li>
+                <li>Passer en vue "Cartes"</li>
+                <li>Identifier un paiement avec le statut "Payé"</li>
+                <li>Vérifier que le bouton facture (icône FileText bleue) est visible</li>
+                <li>Cliquer sur le bouton facture</li>
+                <li>Vérifier que la modale de facture s'ouvre</li>
+                <li>Vérifier que les informations sont correctes :
+                    <ul>
+                        <li>Logo et nom de l'entreprise</li>
+                        <li>Numéro de facture (référence du paiement)</li>
+                        <li>Date de facture</li>
+                        <li>Mode de règlement</li>
+                        <li>Informations client</li>
+                        <li>Détails du paiement</li>
+                        <li>Calcul TVA inversé (Total HT, TVA, Total TTC)</li>
+                        <li>Total TTC</li>
+                    </ul>
+                </li>
+                <li>Cliquer sur "Imprimer" pour tester l'impression</li>
+                <li>Cliquer sur "Télécharger PDF" pour tester la génération PDF</li>
+                <li>Vérifier que le fichier PDF est téléchargé avec le bon nom</li>
+                <li>Cliquer sur "Fermer"</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Test 3 : Facture Paiement Individuel - Vue Tableau</h3>
+            <ol>
+                <li>Passer en vue "Tableau"</li>
+                <li>Identifier un paiement avec le statut "Payé"</li>
+                <li>Vérifier que le bouton facture (icône FileText bleue) est visible dans la colonne Actions</li>
+                <li>Cliquer sur le bouton facture</li>
+                <li>Vérifier que la modale de facture s'ouvre</li>
+                <li>Vérifier que les informations sont identiques au test précédent</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Test 4 : Facture Globale</h3>
+            <ol>
+                <li>Dans l'en-tête de la page Paiements</li>
+                <li>Cliquer sur le bouton "Facture Globale" (violet)</li>
+                <li>Vérifier que la modale de sélection s'ouvre</li>
+                <li>Sélectionner un client dans la liste déroulante</li>
+                <li>Sélectionner une formation dans la liste déroulante</li>
+                <li>Vérifier que l'aperçu s'affiche avec :
+                    <ul>
+                        <li>Nom du client</li>
+                        <li>Nom de la formation</li>
+                        <li>Nombre de paiements inclus</li>
+                    </ul>
+                </li>
+                <li>Cliquer sur "Générer Facture"</li>
+                <li>Vérifier que la facture globale s'affiche avec tous les paiements du client pour cette formation</li>
+                <li>Vérifier que la facture inclut :
+                    <ul>
+                        <li>Tous les acomptes</li>
+                        <li>Toutes les échéances</li>
+                        <li>Tous les paiements liés</li>
+                        <li>Le total global avec TVA</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Test 5 : Données Dynamiques</h3>
+            <ol>
+                <li>Modifier les informations de l'entreprise dans Configuration :
+                    <ul>
+                        <li>Nom de l'entreprise</li>
+                        <li>Adresse</li>
+                        <li>Logo</li>
+                        <li>Taux de TVA</li>
+                    </ul>
+                </li>
+                <li>Sauvegarder les paramètres</li>
+                <li>Générer une nouvelle facture</li>
+                <li>Vérifier que les nouvelles informations apparaissent sur la facture</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Test 6 : Informations Client</h3>
+            <ol>
+                <li>Aller sur la page "Clients"</li>
+                <li>Modifier les informations d'un client :
+                    <ul>
+                        <li>Email</li>
+                        <li>Téléphone</li>
+                        <li>Adresse</li>
+                    </ul>
+                </li>
+                <li>Sauvegarder</li>
+                <li>Générer une facture pour ce client</li>
+                <li>Vérifier que les nouvelles informations client apparaissent sur la facture</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Comportement Attendu</h2>
+
+        <div class="success">
+            <h3>✅ Fonctionnalités qui doivent fonctionner</h3>
+            <ul>
+                <li>Le paramètre TVA est configurable et sauvegardé</li>
+                <li>Les boutons de facture apparaissent pour tous les paiements</li>
+                <li>Les factures individuelles affichent les bonnes informations</li>
+                <li>Les factures globales incluent tous les paiements du client/formation</li>
+                <li>Les données sont dynamiques (entreprise, client, TVA)</li>
+                <li>Le calcul de la TVA inversé est correct (montants TTC → HT)</li>
+                <li>L'impression fonctionne</li>
+                <li>Le téléchargement PDF fonctionne</li>
+                <li>Le design ressemble à l'exemple fourni</li>
+            </ul>
+        </div>
+
+        <div class="warning">
+            <h3>⚠️ Points d'attention</h3>
+            <ul>
+                <li>Les montants reçus sont considérés comme TTC (TVA déjà incluse)</li>
+                <li>Le calcul de la TVA est inversé : Total HT = Total TTC / (1 + TVA/100)</li>
+                <li>Les factures globales nécessitent la sélection d'un client ET d'une formation</li>
+                <li>Les informations client sont récupérées depuis la base de données clients</li>
+                <li>Le numéro de facture utilise la référence du paiement pour les factures individuelles</li>
+                <li>Le numéro de facture est généré automatiquement pour les factures globales</li>
+                <li>Les boutons d'action sont masqués dans le PDF exporté</li>
+                <li>Le format de la facture est optimisé pour A4</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Scénarios de Test</h2>
+
+        <div class="test-step">
+            <h3>Scénario 1 : Facture d'acompte</h3>
+            <ol>
+                <li>Identifier un paiement de type "Acompte"</li>
+                <li>Générer une facture pour ce paiement</li>
+                <li>Vérifier que la description mentionne "Acompte - [Formation]"</li>
+                <li>Vérifier que le montant est correct</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Scénario 2 : Facture d'échéance</h3>
+            <ol>
+                <li>Identifier un paiement de type "Échéance"</li>
+                <li>Générer une facture pour ce paiement</li>
+                <li>Vérifier que la description mentionne "Échéance - [Formation]"</li>
+                <li>Vérifier que le montant est correct</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Scénario 3 : Facture globale avec multiple paiements</h3>
+            <ol>
+                <li>Sélectionner un client qui a plusieurs paiements pour une formation</li>
+                <li>Générer une facture globale</li>
+                <li>Vérifier que tous les paiements apparaissent dans la facture</li>
+                <li>Vérifier que le total est la somme de tous les paiements</li>
+                <li>Vérifier que la TVA est calculée sur le total</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Scénario 4 : Modification des paramètres</h3>
+            <ol>
+                <li>Changer le taux de TVA à 10%</li>
+                <li>Générer une facture</li>
+                <li>Vérifier que la TVA est calculée à 10% (calcul inversé)</li>
+                <li>Changer le nom de l'entreprise</li>
+                <li>Générer une nouvelle facture</li>
+                <li>Vérifier que le nouveau nom apparaît</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Scénario 5 : Marquer comme non payé avec date dépassée</h3>
+            <ol>
+                <li>Identifier un paiement avec le statut "Payé" qui a une date d'échéance passée</li>
+                <li>Cliquer sur "Marquer non payé"</li>
+                <li>Vérifier que le statut change vers "En retard" (pas "En attente")</li>
+                <li>Vérifier que le paiement apparaît dans les "Paiements en retard"</li>
+                <li>Vérifier que le compteur d'échéances en retard augmente</li>
+            </ol>
+        </div>
+
+        <div class="test-step">
+            <h3>Scénario 6 : Test du téléchargement PDF</h3>
+            <ol>
+                <li>Générer une facture (individuelle ou globale)</li>
+                <li>Cliquer sur "Télécharger PDF"</li>
+                <li>Vérifier que le message "Génération du PDF en cours..." apparaît</li>
+                <li>Attendre la génération complète</li>
+                <li>Vérifier que le fichier PDF est téléchargé</li>
+                <li>Vérifier que le nom du fichier est correct : <code>facture_[reference]_[date].pdf</code></li>
+                <li>Ouvrir le PDF et vérifier que le contenu est correct</li>
+                <li>Vérifier que les boutons (Imprimer, Télécharger PDF, Fermer) ne sont PAS présents dans le PDF</li>
+                <li>Vérifier que l'adresse de l'entreprise apparaît en bas de page</li>
+                <li>Vérifier que le format est A4 professionnel</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Validation</h2>
+        <p>Après avoir effectué tous les tests, vérifiez que :</p>
+        <ul>
+            <li>✅ Le paramètre TVA est configurable et fonctionnel</li>
+            <li>✅ Les boutons de facture apparaissent correctement</li>
+            <li>✅ Les factures individuelles affichent les bonnes informations</li>
+            <li>✅ Les factures globales incluent tous les paiements pertinents</li>
+            <li>✅ Les données sont dynamiques et à jour</li>
+            <li>✅ Le calcul de la TVA inversé est correct (TTC → HT)</li>
+            <li>✅ L'impression fonctionne</li>
+            <li>✅ Le téléchargement PDF fonctionne</li>
+            <li>✅ Le design est professionnel et lisible</li>
+            <li>✅ Les informations client sont complètes</li>
+            <li>✅ Les numéros de facture sont uniques et logiques</li>
+        </ul>
+    </div>
+</body>
+</html> 
